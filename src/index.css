@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-med-blue-50: #f0f9ff;
+  --color-med-blue-100: #e0f2fe;
+  --color-med-blue-200: #bae6fd;
+  --color-med-blue-500: #0ea5e9;
+  --color-med-blue-600: #0284c7;
+  --color-med-blue-700: #0369a1;
+  --color-med-blue-900: #0c4a6e;
+
+  --color-med-teal-50: #f0fdfa;
+  --color-med-teal-100: #ccfbf1;
+  --color-med-teal-500: #14b8a6;
+  --color-med-teal-600: #0d9488;
+  --color-med-teal-700: #0f766e;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multilingual script legibility tuning */
+[data-lang="te"] {
+  font-family: "Noto Sans Telugu", "DM Sans", system-ui, sans-serif;
+  line-height: 1.75;
+}
+[data-lang="hi"] {
+  font-family: "Noto Sans Devanagari", "DM Sans", system-ui, sans-serif;
+  line-height: 1.75;
+}
+[data-lang="ta"] {
+  font-family: "Noto Sans Tamil", "DM Sans", system-ui, sans-serif;
+  line-height: 1.75;
+}
+[data-lang="kn"] {
+  font-family: "Noto Sans Kannada", "DM Sans", system-ui, sans-serif;
+  line-height: 1.75;
+}
+
+/* Opening Intro Animations */
+@keyframes introLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(12px);
+    filter: blur(8px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.03) translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes introGlowBreath {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes introHospitalRise {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introScanLine {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes introProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Robot walking bob & wave */
+@keyframes robotWalkBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes robotIdleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes robotWaveArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-28deg);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes panelFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes roomPulseBorder {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-intro-logo {
+  animation: introLogoReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-glow {
+  animation: introGlowBreath 2.4s ease-in-out infinite;
+}
+
+.animate-intro-hospital {
+  animation: introHospitalRise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+.animate-intro-scan {
+  animation: introScanLine 2.4s ease-in-out 0.7s infinite;
+}
+
+.animate-intro-progress {
+  transform-origin: left center;
+  animation: introProgress 3.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-robot-walk {
+  animation: robotWalkBob 0.36s ease-in-out infinite;
+}
+
+.animate-robot-idle {
+  animation: robotIdleFloat 2.8s ease-in-out infinite;
+}
+
+.animate-robot-wave {
+  transform-origin: 72px 58px;
+  animation: robotWaveArm 0.75s ease-in-out infinite;
+}
+
+.animate-panel-enter {
+  animation: panelFadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-room-glow {
+  animation: roomPulseBorder 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-intro-logo,
+  .animate-intro-glow,
+  .animate-intro-hospital,
+  .animate-intro-scan,
+  .animate-intro-progress,
+  .animate-robot-walk,
+  .animate-robot-idle,
+  .animate-robot-wave,
+  .animate-panel-enter,
+  .animate-room-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

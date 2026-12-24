@@ -1,0 +1,6 @@
+{
+  "name": "Medi Adim ai – Intelligent Healthcare Administrative Automation Agent",
+  "description": "A multilingual hospital administration demonstration portal with an interactive virtual hospital, animated robot navigation, and AI-powered educational healthcare assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
